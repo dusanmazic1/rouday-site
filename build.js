@@ -7,6 +7,7 @@ const path = require('path')
 const SUPPORT = 'support@rouday.com'
 const OWNER = 'Dušan Mazić'
 const EFFECTIVE = '16 December 2026'
+const PRIVACY_EFFECTIVE = '23 December 2026'
 
 const NAV = [
   ['/support/', 'Support'],
@@ -14,7 +15,7 @@ const NAV = [
   ['/terms/', 'Terms'],
 ]
 
-function layout({ slug, title, description, body }) {
+function layout({ slug, title, description, body, image = 'share.png', robots }) {
   const nav = NAV.map(([href, label]) =>
     `<a href="${href}"${href === `/${slug}/` ? ' aria-current="page"' : ''}>${label}</a>`).join('')
   return `<!doctype html>
@@ -24,6 +25,15 @@ function layout({ slug, title, description, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
+${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rouday">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="https://rouday.com/${slug ? slug + '/' : ''}">
+<meta property="og:image" content="https://rouday.com/${image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -45,6 +55,41 @@ const deleteMailto = `mailto:${SUPPORT}?subject=${encodeURIComponent('Delete my 
 )}`
 
 const pages = [
+  {
+    // Invitation links: rouday.com/add/#<code>. The code stays in the visitor's browser.
+    slug: 'add',
+    title: "Let's do daily challenges together on Rouday",
+    description: 'One small challenge a day, and a friend to do it with. Tap to add me.',
+    image: 'invite.png',
+    robots: 'noindex',
+    body: `
+<section class="invite">
+  <img src="/invite.png" width="1200" height="630" alt="Two Rous next to each other: let's do daily challenges together">
+  <h1>You're invited!</h1>
+  <p>Your friend wants to do small daily challenges with you.</p>
+  <div id="with-code" hidden>
+    <a class="btn" id="open">Open in Rouday</a>
+    <p class="meta">Friend's code</p>
+    <p class="code" id="code"></p>
+    <p class="meta">New here? Install Rouday, make an account, then come back and tap the button. You can also type the code in under Friends, Add.</p>
+  </div>
+  <p class="meta" id="no-code">This link has no friend's code in it. Ask your friend to send it again.</p>
+  <div class="card">Rouday is coming soon to the App Store and Google Play.</div>
+</section>
+<script>
+function show() {
+  var code = location.hash.slice(1).toLowerCase(), ok = /^[a-z0-9]{4,20}$/.test(code)
+  document.getElementById('with-code').hidden = !ok
+  document.getElementById('no-code').hidden = ok
+  if (!ok) return
+  document.getElementById('code').textContent = code
+  document.getElementById('open').href = 'routiq://add-friend/' + code
+}
+show()
+addEventListener('hashchange', show)
+</script>
+`,
+  },
   {
     slug: '',
     title: 'Rouday – a tiny new challenge every day',
@@ -72,7 +117,7 @@ const pages = [
   <p>Questions, ideas or feedback: write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
   <a class="btn" href="${bugMailto}">Report a bug</a>
   <a class="btn ghost" href="mailto:${SUPPORT}">Send us a message</a>
-  <p class="meta" style="margin:12px 0 0">Tip: in the app, <strong>Profile → Report a bug</strong> fills in your device and app version for you.</p>
+  <p class="meta" style="margin:12px 0 0">Tip: in the app, <strong>Profile → Settings → Report a bug</strong> fills in your device and app version for you.</p>
 </div>
 
 <h2>Common questions</h2>
@@ -125,7 +170,7 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
     description: 'What data Rouday collects, why, who processes it, and your rights.',
     body: `
 <h1>Privacy policy</h1>
-<p class="meta">Effective ${EFFECTIVE}</p>
+<p class="meta">Effective ${PRIVACY_EFFECTIVE}</p>
 
 <p>This policy explains what data the Rouday app ("Rouday", "we") collects, why, who helps us process it and what your rights are. Rouday is developed and operated by ${OWNER}, Serbia, who is the controller of your personal data. Contact: <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
 
@@ -137,13 +182,13 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 <h3>Activity</h3>
 <p>The challenges you get, whether you start, complete, skip, reroll or miss them, timestamps, and the optional reactions (like / dislike) and notes you add.</p>
 <h3>Friends</h3>
-<p>Your friend code and friend connections. Your friends can see your username, Rou's look, your streak, PRO badge and whether you completed today's challenge. Your notes are never shown to anyone.</p>
+<p>Your friend code and friend connections. Your friends can see your username, Rou's look, your streak, PRO badge and whether you completed today's challenge. Your notes are never shown to anyone. If you block someone or report a person or a challenge, we store that and the reason you picked; the other person isn't told.</p>
 <h3>Device</h3>
-<p>A push notification token, so we can send your daily reminders. Technical logs on our server include your IP address and are kept for a short time for security and debugging.</p>
+<p>A push notification token, so we can send your daily reminders, and your phone's time zone (for example Europe/Belgrade), so your day starts and ends at your midnight. Technical logs on our server include your IP address and are kept for a short time for security and debugging.</p>
 <h3>Purchases</h3>
 <p>If you buy PRO, Apple or Google process the payment — we never see your card details. RevenueCat receives the purchase record and a random account ID so we can unlock PRO.</p>
 <h3>Ads</h3>
-<p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Ad privacy settings</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads.</p>
+<p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Settings → Ad privacy choices</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads.</p>
 <h3>Analytics and crash reports</h3>
 <p>We use PostHog to understand how the app is used (for example which screens are opened and which features are used); these events are linked to your account ID, email address and username. We use Sentry to receive crash and error reports, linked to your account ID, with device and app version information.</p>
 

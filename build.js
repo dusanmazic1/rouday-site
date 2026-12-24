@@ -7,7 +7,7 @@ const path = require('path')
 const SUPPORT = 'support@rouday.com'
 const OWNER = 'Dušan Mazić'
 const EFFECTIVE = '16 December 2026'
-const PRIVACY_EFFECTIVE = '23 December 2026'
+const PRIVACY_EFFECTIVE = '24 December 2026'
 
 const NAV = [
   ['/support/', 'Support'],
@@ -208,6 +208,7 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 <table>
 <tr><th>Service</th><th>What for</th><th>Where</th></tr>
 <tr><td>Supabase</td><td>Account login and database</td><td>Germany (EU)</td></tr>
+<tr><td>Resend</td><td>Sending account emails, such as password resets (your email address and the message)</td><td>USA</td></tr>
 <tr><td>Railway</td><td>Hosting our server</td><td>Netherlands (EU)</td></tr>
 <tr><td>Anthropic</td><td>Writing daily challenges (no personal identifiers)</td><td>USA</td></tr>
 <tr><td>Google AdMob</td><td>Ads for free users</td><td>USA / global</td></tr>

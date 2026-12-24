@@ -193,6 +193,8 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 <p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Settings → Ad privacy choices</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads, unless they choose to watch one for coins.</p>
 <h3>Analytics and crash reports</h3>
 <p>We use PostHog to understand how the app is used (for example which screens are opened and which features are used); these events are linked to your random account ID, not to your email address or username. We use Sentry to receive crash and error reports, linked to your account ID, with device and app version information. Both can also receive your IP address and phone model.</p>
+<h3>Approximate location</h3>
+<p>We never ask for your phone's location and don't use GPS. An IP address does show roughly where you are, such as your country or city, so Google AdMob, PostHog and RevenueCat may work out an approximate location from it, for ads, statistics and preventing fraud.</p>
 <h3>When you email us or visit this website</h3>
 <p>If you write to us, we keep your message and email address so we can help you. Our email is delivered by Spaceship and Gmail (Google). This website sets no cookies and has no analytics; it is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security.</p>
 

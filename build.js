@@ -6,7 +6,7 @@ const path = require('path')
 
 const SUPPORT = 'support@rouday.com'
 const OWNER = 'Dušan Mazić'
-const EFFECTIVE = '16 December 2026'
+const EFFECTIVE = '24 December 2026'
 const PRIVACY_EFFECTIVE = '24 December 2026'
 
 const NAV = [
@@ -48,7 +48,7 @@ ${body.trim()}
 }
 
 const bugMailto = `mailto:${SUPPORT}?subject=${encodeURIComponent('Bug report')}&body=${encodeURIComponent(
-  'What happened:\n\n\nWhat you expected instead:\n\n\nSteps to reproduce:\n1.\n2.\n\nPhone model and OS version:\nRouday version (Profile screen, bottom):\n',
+  'What happened:\n\n\nWhat you expected instead:\n\n\nSteps to reproduce:\n1.\n2.\n\nPhone model and OS version:\nRouday version (Profile → Settings, at the bottom):\n',
 )}`
 const deleteMailto = `mailto:${SUPPORT}?subject=${encodeURIComponent('Delete my account')}&body=${encodeURIComponent(
   'Please delete my Rouday account and all associated data.\n\nUsername (optional):\n',
@@ -150,7 +150,7 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 
 <div class="card">
   <h2 style="margin-top:0">In the app (fastest)</h2>
-  <p>Open Rouday → <strong>Profile</strong> → scroll to the bottom → <strong>Delete account</strong> → confirm. Your account is deleted immediately.</p>
+  <p>Open Rouday → <strong>Profile</strong> → <strong>Settings</strong> (the gear at the top) → scroll to the bottom → <strong>Delete account</strong> → confirm. Your account is deleted immediately.</p>
 </div>
 
 <div class="card">
@@ -161,7 +161,9 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 
 <h2>What gets deleted</h2>
 <p>Your account (email and password), username, profile and preferences, your challenge history, notes and reactions, streak, XP, coins, Rou's items, friend connections and your notification token.</p>
-<p>Copies in backups and logs expire within 30 days. A PRO subscription is <strong>not</strong> cancelled by deleting your account — cancel it in your Apple or Google account (<a href="/support/">see how</a>). Purchase records that Apple, Google and RevenueCat must keep for tax and accounting stay with them under their own policies.</p>
+<h2>What stays for a while</h2>
+<p>Copies in backups, server logs and email logs expire within 30 days and crash reports within 90 days. Usage statistics, linked only to a random account ID and not to your name or email, expire within 12 months. If you reported someone or a challenge, the report stays, but no longer says who sent it.</p>
+<p>A PRO subscription is <strong>not</strong> cancelled by deleting your account — cancel it in your Apple or Google account (<a href="/support/">see how</a>). Purchase records that Apple, Google and RevenueCat must keep for tax and accounting stay with them under their own policies.</p>
 `,
   },
   {
@@ -182,15 +184,17 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 <h3>Activity</h3>
 <p>The challenges you get, whether you start, complete, skip, reroll or miss them, timestamps, and the optional reactions (like / dislike) and notes you add.</p>
 <h3>Friends</h3>
-<p>Your friend code and friend connections. Your friends can see your username, Rou's look, your streak, PRO badge and whether you completed today's challenge. Your notes are never shown to anyone. If you block someone or report a person or a challenge, we store that and the reason you picked; the other person isn't told.</p>
+<p>Your friend code and friend connections. Your friends can see your username, Rou's look, your streak and PRO badge, the coins you've earned and how your week is going. If you invite a friend to do your challenge together, they see that challenge. Your notes are never shown to anyone. If you block someone or report a person or a challenge, we store that and the reason you picked; the other person isn't told.</p>
 <h3>Device</h3>
-<p>A push notification token, so we can send your daily reminders, and your phone's time zone (for example Europe/Belgrade), so your day starts and ends at your midnight. Technical logs on our server include your IP address and are kept for a short time for security and debugging.</p>
+<p>A push notification token, so we can send your reminders and weekly recap, and your phone's time zone (for example Europe/Belgrade), so your day starts and ends at your midnight. Technical logs on our server include your IP address and are kept for a short time for security and debugging.</p>
 <h3>Purchases</h3>
 <p>If you buy PRO, Apple or Google process the payment — we never see your card details. RevenueCat receives the purchase record and a random account ID so we can unlock PRO.</p>
 <h3>Ads</h3>
-<p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Settings → Ad privacy choices</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads.</p>
+<p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Settings → Ad privacy choices</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads, unless they choose to watch one for coins.</p>
 <h3>Analytics and crash reports</h3>
-<p>We use PostHog to understand how the app is used (for example which screens are opened and which features are used); these events are linked to your account ID, email address and username. We use Sentry to receive crash and error reports, linked to your account ID, with device and app version information.</p>
+<p>We use PostHog to understand how the app is used (for example which screens are opened and which features are used); these events are linked to your random account ID, not to your email address or username. We use Sentry to receive crash and error reports, linked to your account ID, with device and app version information. Both can also receive your IP address and phone model.</p>
+<h3>When you email us or visit this website</h3>
+<p>If you write to us, we keep your message and email address so we can help you. Our email is delivered by Spaceship and Gmail (Google). This website sets no cookies and has no analytics; it is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security.</p>
 
 <h2>How AI is used</h2>
 <p>Your daily challenge is written by an AI model from Anthropic (Claude). To personalise it we send your categories and interests, your streak, the day of the week and the texts of your recent, liked and disliked challenges. We do <strong>not</strong> send your name, email, username or notes. Anthropic does not use this data to train its models and deletes it within 30 days.</p>
@@ -217,11 +221,12 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 <tr><td>Expo</td><td>Sending push notifications</td><td>USA</td></tr>
 <tr><td>PostHog</td><td>Product analytics</td><td>USA</td></tr>
 <tr><td>Sentry</td><td>Crash and error reports</td><td>Germany (EU)</td></tr>
+<tr><td>GitHub, Spaceship, Gmail</td><td>This website and our support email</td><td>USA / global</td></tr>
 </table>
 <p>When data is processed outside the EEA or Serbia, the providers rely on safeguards such as the EU Standard Contractual Clauses or the EU–U.S. Data Privacy Framework.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep your data while your account exists. When you delete your account it is removed from our database immediately; copies in backups and logs expire within 30 days. Purchase records are kept by Apple, Google and RevenueCat as the law requires.</p>
+<p>We keep your data while your account exists. When you delete your account it is removed from our database immediately. Copies in backups, server logs and email logs expire within 30 days, crash reports within 90 days, and usage statistics (linked only to a random account ID) within 12 months. A report you sent about a person or a challenge stays, but no longer says who sent it. Purchase records are kept by Apple, Google and RevenueCat as the law requires.</p>
 
 <h2>Your rights</h2>
 <p>You can ask for access to your data, a copy in a portable format, correction, deletion or restriction, and you can object to processing based on legitimate interests or withdraw consent at any time. Email <a href="mailto:${SUPPORT}">${SUPPORT}</a> — we reply within 30 days. You can delete your account yourself at any time (<a href="/delete-account/">how</a>). You also have the right to complain to a data protection authority — in Serbia the Commissioner for Information of Public Importance and Personal Data Protection, in the EU your local authority.</p>
@@ -253,16 +258,16 @@ Cancelling stops the next renewal; PRO stays active until the end of the period 
 <p>Daily challenges are written by AI and are only suggestions. They are not medical, fitness, psychological or any other professional advice. Before doing a challenge, make sure it is safe and suitable for you, your health, the weather and your surroundings, and skip or reroll anything that isn't. You take part at your own risk.</p>
 
 <h2>3. Acceptable use</h2>
-<p>Don't use Rouday for anything illegal; don't pick offensive usernames or impersonate others; don't harass other users; don't try to cheat streaks or coins, access other people's data, reverse-engineer the app or overload our servers. We may suspend or delete accounts that break these rules.</p>
+<p>Don't use Rouday for anything illegal; don't pick offensive usernames or impersonate others; don't harass other users; don't try to cheat streaks or coins, access other people's data, reverse-engineer the app or overload our servers. You can report a challenge or a person, and block a person, in the app. We may suspend or delete accounts that break these rules.</p>
 
 <h2>4. Rouday PRO</h2>
-<p>PRO is an auto-renewing subscription sold through Apple or Google. The price and any free trial are shown before you buy. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period; you manage and cancel it in your Apple or Google account settings. Refunds are handled by Apple or Google under their rules, without affecting your statutory rights.</p>
+<p>PRO is an auto-renewing subscription sold through Apple or Google. The price and any free trial are shown before you buy. If you start with a free trial, the paid subscription begins when the trial ends, unless you cancel before that. The subscription renews automatically unless you cancel at least 24 hours before the end of the current period; you manage and cancel it in your Apple or Google account settings. Refunds are handled by Apple or Google under their rules, without affecting your statutory rights.</p>
 
 <h2>5. Coins and items</h2>
 <p>Coins, Rou's items and other in-app rewards have no monetary value, can't be exchanged for money or transferred, and exist only inside Rouday. We may rebalance prices and rewards.</p>
 
 <h2>6. Ads</h2>
-<p>The free version shows ads, including optional ads you can watch for coins. Rewards are given only for ads watched to the end, and daily limits apply.</p>
+<p>The free version shows ads. With PRO you see none, except the optional ads anyone can choose to watch for coins. Rewards are given only for ads watched to the end, and daily limits apply.</p>
 
 <h2>7. Your content</h2>
 <p>Your username, notes and reactions remain yours. You let us store and show them as needed to run Rouday (your username to your friends; notes only to you).</p>

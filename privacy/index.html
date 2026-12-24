@@ -32,15 +32,17 @@
 <h3>Activity</h3>
 <p>The challenges you get, whether you start, complete, skip, reroll or miss them, timestamps, and the optional reactions (like / dislike) and notes you add.</p>
 <h3>Friends</h3>
-<p>Your friend code and friend connections. Your friends can see your username, Rou's look, your streak, PRO badge and whether you completed today's challenge. Your notes are never shown to anyone. If you block someone or report a person or a challenge, we store that and the reason you picked; the other person isn't told.</p>
+<p>Your friend code and friend connections. Your friends can see your username, Rou's look, your streak and PRO badge, the coins you've earned and how your week is going. If you invite a friend to do your challenge together, they see that challenge. Your notes are never shown to anyone. If you block someone or report a person or a challenge, we store that and the reason you picked; the other person isn't told.</p>
 <h3>Device</h3>
-<p>A push notification token, so we can send your daily reminders, and your phone's time zone (for example Europe/Belgrade), so your day starts and ends at your midnight. Technical logs on our server include your IP address and are kept for a short time for security and debugging.</p>
+<p>A push notification token, so we can send your reminders and weekly recap, and your phone's time zone (for example Europe/Belgrade), so your day starts and ends at your midnight. Technical logs on our server include your IP address and are kept for a short time for security and debugging.</p>
 <h3>Purchases</h3>
 <p>If you buy PRO, Apple or Google process the payment — we never see your card details. RevenueCat receives the purchase record and a random account ID so we can unlock PRO.</p>
 <h3>Ads</h3>
-<p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Settings → Ad privacy choices</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads.</p>
+<p>Free users see ads from Google AdMob. Google may collect your device's advertising ID (only if you allow it), IP address, device information and how you interact with ads, to show and measure ads and prevent fraud. In the EEA and UK you are asked for consent first and can change it any time in <strong>Profile → Settings → Ad privacy choices</strong>. On iPhone, ads are only personalised if you allow tracking. PRO users see no ads, unless they choose to watch one for coins.</p>
 <h3>Analytics and crash reports</h3>
-<p>We use PostHog to understand how the app is used (for example which screens are opened and which features are used); these events are linked to your account ID, email address and username. We use Sentry to receive crash and error reports, linked to your account ID, with device and app version information.</p>
+<p>We use PostHog to understand how the app is used (for example which screens are opened and which features are used); these events are linked to your random account ID, not to your email address or username. We use Sentry to receive crash and error reports, linked to your account ID, with device and app version information. Both can also receive your IP address and phone model.</p>
+<h3>When you email us or visit this website</h3>
+<p>If you write to us, we keep your message and email address so we can help you. Our email is delivered by Spaceship and Gmail (Google). This website sets no cookies and has no analytics; it is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security.</p>
 
 <h2>How AI is used</h2>
 <p>Your daily challenge is written by an AI model from Anthropic (Claude). To personalise it we send your categories and interests, your streak, the day of the week and the texts of your recent, liked and disliked challenges. We do <strong>not</strong> send your name, email, username or notes. Anthropic does not use this data to train its models and deletes it within 30 days.</p>
@@ -67,11 +69,12 @@
 <tr><td>Expo</td><td>Sending push notifications</td><td>USA</td></tr>
 <tr><td>PostHog</td><td>Product analytics</td><td>USA</td></tr>
 <tr><td>Sentry</td><td>Crash and error reports</td><td>Germany (EU)</td></tr>
+<tr><td>GitHub, Spaceship, Gmail</td><td>This website and our support email</td><td>USA / global</td></tr>
 </table>
 <p>When data is processed outside the EEA or Serbia, the providers rely on safeguards such as the EU Standard Contractual Clauses or the EU–U.S. Data Privacy Framework.</p>
 
 <h2>How long we keep it</h2>
-<p>We keep your data while your account exists. When you delete your account it is removed from our database immediately; copies in backups and logs expire within 30 days. Purchase records are kept by Apple, Google and RevenueCat as the law requires.</p>
+<p>We keep your data while your account exists. When you delete your account it is removed from our database immediately. Copies in backups, server logs and email logs expire within 30 days, crash reports within 90 days, and usage statistics (linked only to a random account ID) within 12 months. A report you sent about a person or a challenge stays, but no longer says who sent it. Purchase records are kept by Apple, Google and RevenueCat as the law requires.</p>
 
 <h2>Your rights</h2>
 <p>You can ask for access to your data, a copy in a portable format, correction, deletion or restriction, and you can object to processing based on legitimate interests or withdraw consent at any time. Email <a href="mailto:support@rouday.com">support@rouday.com</a> — we reply within 30 days. You can delete your account yourself at any time (<a href="/delete-account/">how</a>). You also have the right to complain to a data protection authority — in Serbia the Commissioner for Information of Public Importance and Personal Data Protection, in the EU your local authority.</p>

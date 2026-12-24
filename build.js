@@ -30,6 +30,8 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="https://rouday.com/${slug ? slug + '/' : ''}">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:image" content="https://rouday.com/${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
